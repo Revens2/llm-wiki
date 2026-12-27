@@ -1,0 +1,5 @@
+# Réglages de ci-verif. Syntaxe Python et shell, unités et secrets : contrôles de base.
+[[python]]
+nom = "tests"
+commandes = ["python -m unittest discover -s tests"]
+entrees = ["*.py", "tests/**"]
