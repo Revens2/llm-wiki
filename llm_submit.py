@@ -229,6 +229,8 @@ def http_post(url, headers, payload_bytes, timeout):
     for k, v in headers.items():
         req.add_header(k, v)
     try:
+        # URL construite sur API_ROOT, constante https.
+        # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.getcode(), dict(resp.headers.items()), resp.read()
     except urllib.error.HTTPError as e:            # 4xx/5xx : corps exploitable
@@ -638,6 +640,8 @@ def save_pace(state, path=None):
             os.fsync(fh.fileno())
         os.replace(tmp, path)
         try:
+            # Fichier partagé avec le groupe du service, sans secret.
+            # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
             os.chmod(path, 0o664)
         except OSError:
             pass
